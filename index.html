@@ -8,32 +8,19 @@
 <meta name="package-name" content="com.farouk.xit">
 <style>
   :root {
-    --bg: #0a0a0a;
-    --panel: #141414;
-    --panel-2: #1c1c1c;
-    --red: #e11d2e;
-    --red-2: #ff2d3d;
-    --white: #ffffff;
-    --muted: #9ca3af;
-    --border: #2a1215;
-    --radius: 16px;
+    --bg: #0a0a0a; --panel: #141414; --panel-2: #1c1c1c;
+    --red: #e11d2e; --red-2: #ff2d3d; --white: #ffffff;
+    --muted: #9ca3af; --border: #2a1215; --radius: 16px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Segoe UI", Tahoma, Arial, sans-serif;
     background: radial-gradient(circle at top, #2a0a0d 0%, var(--bg) 55%);
-    color: var(--white);
-    min-height: 100vh;
+    color: var(--white); min-height: 100vh;
   }
-
-  /* الهيدر */
   .topbar {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 22px 18px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    max-width: 720px; margin: 0 auto; padding: 22px 18px 14px;
+    display: flex; align-items: center; justify-content: space-between;
     border-bottom: 1px solid var(--border);
   }
   .brand { font-size: 1.6rem; font-weight: 800; letter-spacing: 1px; }
@@ -41,227 +28,105 @@
   .tagline { font-size: 0.72rem; color: var(--muted); letter-spacing: 3px; margin-top: 2px; }
   .status {
     display: flex; align-items: center; gap: 6px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--white);
+    border: 1px solid var(--border); background: var(--panel);
+    border-radius: 999px; padding: 6px 12px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
   }
   .status::before {
     content: ""; width: 7px; height: 7px; border-radius: 50%;
     background: var(--red-2); box-shadow: 0 0 8px var(--red-2);
   }
-
-  /* زر الأدمين: للهاتف فقط */
   .admin-btn {
-    display: none;
-    background: var(--red);
-    color: #fff;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-inline-end: 8px;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #141414; color: #ffffff; border: 1px solid #2a1215;
+    border-radius: 999px; padding: 6px 12px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 2px;
+    margin-inline-end: 8px; cursor: pointer;
   }
-  .admin-btn.show {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: #141414;
-    color: #ffffff;
-    border: 1px solid #2a1215;
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-inline-end: 8px;
-  }
-  .admin-btn.show::before {
+  .admin-btn::before {
     content: ""; width: 7px; height: 7px; border-radius: 50%;
     background: var(--red-2); box-shadow: 0 0 8px var(--red-2);
   }
-
   .container { max-width: 720px; margin: 0 auto; padding: 24px 16px 60px; }
-
-  /* بطاقة المفتاح */
   .hero { text-align: center; margin-bottom: 22px; }
   .key-icon {
-    width: 84px; height: 84px; margin: 0 auto 16px;
-    border-radius: 50%;
-    border: 1px solid var(--red);
-    display: flex; align-items: center; justify-content: center;
+    width: 84px; height: 84px; margin: 0 auto 16px; border-radius: 50%;
+    border: 1px solid var(--red); display: flex; align-items: center; justify-content: center;
     box-shadow: 0 0 40px rgba(225,29,46,0.35);
-    font-size: 2rem;
   }
   .eyebrow { color: var(--red-2); font-size: 0.8rem; font-weight: 700; letter-spacing: 3px; }
   .hero h1 { font-size: 2rem; margin: 8px 0; }
   .hero p { color: var(--muted); font-size: 0.95rem; }
-
   .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 18px;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
   }
-  .key-box {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    margin-bottom: 16px;
-  }
-  .key-box h3 { color: var(--red-2); font-size: 0.85rem; letter-spacing: 2px; margin-bottom: 6px; }
-  .key-box p { color: #d1d5db; font-size: 0.9rem; line-height: 1.6; }
-  .key-value {
-    margin-top: 10px;
-    font-family: Consolas, monospace;
-    font-size: 1.1rem;
-    color: var(--white);
-    word-break: break-all;
-    display: none;
-  }
-  .key-value.show { display: block; }
-
-  .btn {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    width: 100%;
-    padding: 16px;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(90deg, var(--red-2), var(--red));
-    color: #fff;
-    font-size: 1.05rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 8px 24px rgba(225,29,46,0.3);
-  }
-  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  .note { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 12px; }
-
-  .divider { text-align: center; color: var(--muted); font-size: 0.75rem; letter-spacing: 3px; margin: 26px 0 8px; }
-
-  /* الأقسام */
-  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-  .tab {
-    flex: 1; padding: 12px 8px;
-    border-radius: 12px;
-    background: var(--white);
-    border: 1px solid var(--white);
-    color: #000000;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .tab.active { background: var(--red); border-color: var(--red); color: #ffffff; }
-
   .search-box { display: flex; gap: 8px; margin-bottom: 14px; }
   .search-box input {
-    flex: 1;
-    min-width: 0; padding: 13px 14px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--panel);
-    color: var(--white);
-    font-size: 1rem;
-    outline: none;
+    flex: 1; min-width: 0; padding: 13px 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--panel); color: var(--white);
+    font-size: 1rem; outline: none;
   }
   .search-box input:focus { border-color: var(--red); }
   .search-box button {
-    padding: 13px 18px;
-    border-radius: 12px;
-    border: none;
-    background: var(--red);
-    color: #fff;
-    font-weight: 700;
-    cursor: pointer;
+    flex-shrink: 0; padding: 13px 18px; border-radius: 12px; border: none;
+    background: var(--red); color: #fff; font-weight: 700; cursor: pointer;
   }
-
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+  .tab {
+    flex: 1; padding: 12px 8px; border-radius: 12px;
+    background: #ffffff; border: 1px solid #ffffff; color: #000000;
+    font-weight: 700; cursor: pointer; font-size: 0.9rem;
+  }
+  .tab.active { background: var(--red); border-color: var(--red); color: #ffffff; }
   .list { display: grid; gap: 12px; }
   .item {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
-    display: flex; flex-direction: column; gap: 8px;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; display: flex; flex-direction: column; gap: 8px;
   }
   .item h3 { font-size: 1rem; }
   .item p { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
   .item .meta { font-size: 0.75rem; color: var(--red-2); letter-spacing: 1px; }
   .item a.dl {
-    display: block; text-align: center;
-    padding: 11px;
-    border-radius: 10px;
-    background: var(--red);
-    color: #fff;
-    text-decoration: none;
-    font-weight: 700;
+    display: block; text-align: center; padding: 11px; border-radius: 10px;
+    background: var(--red); color: #fff; text-decoration: none; font-weight: 700;
   }
   .empty { text-align: center; color: var(--muted); padding: 30px 0; }
-
-  /* روابط التواصل */
   .social {
-    display: flex; align-items: center; gap: 14px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
-    text-decoration: none;
-    color: var(--white);
+    display: flex; align-items: center; gap: 14px; background: var(--panel);
+    border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+    margin-bottom: 12px; text-decoration: none; color: var(--white);
   }
-  .social .ico {
-    width: 46px; height: 46px; border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.3rem; background: var(--red); flex-shrink: 0;
-  }
-  .social .ico.green { background: #16a34a; }
-  .social .ico.logo { background: transparent; }
-  .social .ico.logo svg { display: block; }
+  .social .ico { width: 46px; height: 46px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .social .ico svg { display: block; }
   .social b { display: block; font-size: 0.9rem; letter-spacing: 1px; }
   .social small { color: var(--muted); font-size: 0.8rem; }
   .social .arrow { margin-inline-start: auto; color: var(--red-2); font-size: 1.1rem; }
-
   footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 20px; }
-
-  /* نافذة الأدمين */
   .modal {
-    display: none; position: fixed; inset: 0;
-    background: rgba(0,0,0,0.75);
-    align-items: center; justify-content: center;
-    padding: 16px; z-index: 10;
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    align-items: center; justify-content: center; padding: 16px; z-index: 10;
   }
   .modal.open { display: flex; }
   .modal-box {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 22px;
-    width: 100%; max-width: 440px;
-    max-height: 90vh; overflow-y: auto;
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto;
   }
   .modal-box h2 { margin-bottom: 14px; color: var(--red-2); }
+  .modal-box h4 { margin: 18px 0 4px; color: var(--red-2); font-size: 0.95rem; }
   .modal-box label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
   .modal-box input, .modal-box select, .modal-box textarea {
-    width: 100%; padding: 10px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--panel-2);
-    color: var(--white);
-    font-size: 0.95rem;
+    width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel-2); color: var(--white); font-size: 0.95rem;
   }
+  .modal-box input[type=file] { padding: 8px; }
   .modal-box textarea { min-height: 70px; resize: vertical; }
   .row { display: flex; gap: 8px; margin-top: 16px; }
   .row button {
-    flex: 1; padding: 11px; border: none; border-radius: 8px;
-    font-weight: 700; cursor: pointer;
-    background: var(--red); color: #fff;
+    flex: 1; padding: 11px; border: none; border-radius: 8px; font-weight: 700;
+    cursor: pointer; background: var(--red); color: #fff;
   }
+  .row button:disabled { opacity: 0.5; cursor: not-allowed; }
   .row button.secondary { background: #374151; }
   .admin-list { margin-top: 16px; max-height: 180px; overflow-y: auto; }
   .admin-item {
@@ -269,9 +134,10 @@
     padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem;
   }
   .admin-item button {
-    background: var(--red); color: #fff; border: none;
-    border-radius: 6px; padding: 4px 10px; cursor: pointer;
+    background: var(--red); color: #fff; border: none; border-radius: 6px;
+    padding: 4px 10px; cursor: pointer;
   }
+  .hint { color: var(--muted); font-size: 0.8rem; margin-top: 10px; line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -288,9 +154,10 @@
 </header>
 
 <main class="container">
-
   <section class="hero">
-    <div class="key-icon">⬇</div>
+    <div class="key-icon">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+    </div>
     <div class="eyebrow">تنزيل تطبيقات</div>
     <h1>تنزيل XIT</h1>
     <p>حمّل التطبيقات والألعاب والملفات من هنا</p>
@@ -310,21 +177,20 @@
   </section>
 
   <a class="social" href="#" target="_blank" rel="noopener noreferrer" id="ytLink">
-    <div class="ico logo"><svg viewBox="0 0 48 34" width="46" height="34"><rect width="48" height="34" rx="9" fill="#FF0000"/><path d="M19 9.5v15l13-7.5z" fill="#ffffff"/></svg></div>
+    <div class="ico"><svg viewBox="0 0 48 34" width="46" height="34"><rect width="48" height="34" rx="9" fill="#FF0000"/><path d="M19 9.5v15l13-7.5z" fill="#ffffff"/></svg></div>
     <div><b>قناتنا على YOUTUBE</b><small>فيديوهات وتحديثات القناة</small></div>
     <span class="arrow">↗</span>
   </a>
   <a class="social" href="#" target="_blank" rel="noopener noreferrer" id="waLink">
-    <div class="ico logo"><svg viewBox="0 0 32 32" width="46" height="46"><path fill="#25D366" d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 7.9L0 32l8.4-2.2C10.7 31.2 13.3 32 16 32c8.8 0 16-7.2 16-16S24.8 0 16 0z"/><path fill="#ffffff" d="M24.2 20.6c-.4-.2-2.4-1.2-2.8-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.2-1.2-3-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6 3.7 1.6 3.7 1.1 4.4 1 .7-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5z"/></svg></div>
+    <div class="ico"><svg viewBox="0 0 32 32" width="46" height="46"><path fill="#25D366" d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 7.9L0 32l8.4-2.2C10.7 31.2 13.3 32 16 32c8.8 0 16-7.2 16-16S24.8 0 16 0z"/><path fill="#ffffff" d="M24.2 20.6c-.4-.2-2.4-1.2-2.8-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.4.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.2-1.2-3-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6 3.7 1.6 3.7 1.1 4.4 1 .7-.1 2.4-1 2.7-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5z"/></svg></div>
     <div><b>FAROUK XIT على WHATSAPP</b><small>أخبار وتحديثات جديدة</small></div>
     <span class="arrow">↗</span>
   </a>
   <a class="social" href="#" target="_blank" rel="noopener noreferrer" id="tgLink">
-    <div class="ico logo"><svg viewBox="0 0 48 48" width="46" height="46"><defs><linearGradient id="tgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2AABEE"/><stop offset="1" stop-color="#229ED9"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#tgg)"/><path fill="#ffffff" d="M10.8 23.2l19.3-7.4c.9-.3 1.7.2 1.4 1.6l-3.3 15.5c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2l-11.5 7.2-5-1.6c-1.1-.3-1.1-1.1.2-1.4z"/></svg></div>
+    <div class="ico"><svg viewBox="0 0 48 48" width="46" height="46"><defs><linearGradient id="tgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2AABEE"/><stop offset="1" stop-color="#229ED9"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#tgg)"/><path fill="#ffffff" d="M10.8 23.2l19.3-7.4c.9-.3 1.7.2 1.4 1.6l-3.3 15.5c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2l-11.5 7.2-5-1.6c-1.1-.3-1.1-1.1.2-1.4z"/></svg></div>
     <div><b>قناة TELEGRAM</b><small>أخبار وتحديثات القناة</small></div>
     <span class="arrow">↗</span>
   </a>
-
 </main>
 
 <footer>© FAROUK XIT — com.farouk.xit — جميع الحقوق محفوظة</footer>
@@ -342,6 +208,27 @@
       </div>
     </div>
     <div id="panelView" style="display:none">
+
+      <h4>رفع ملف ونشره للزوار</h4>
+      <label>رمز GitHub (Fine-grained token بصلاحية Contents: Read and write على المستودع xit-site)</label>
+      <input type="password" id="ghToken" placeholder="github_pat_...">
+      <label>الملف (حد أقصى 50 ميغابايت)</label>
+      <input type="file" id="fileInput">
+      <label>اسم العنصر</label>
+      <input type="text" id="fileName">
+      <label>القسم</label>
+      <select id="fileCat">
+        <option value="proxy">بروكسي</option>
+        <option value="mod">MOD Menu</option>
+        <option value="cheats">قلتشات</option>
+      </select>
+      <label>وصف قصير</label>
+      <textarea id="fileDesc"></textarea>
+      <div class="row">
+        <button id="uploadBtn">رفع ونشر</button>
+      </div>
+
+      <h4>روابط أو عناصر بدون رفع</h4>
       <label>اسم العنصر</label>
       <input type="text" id="itemName">
       <label>القسم</label>
@@ -355,41 +242,36 @@
       <label>رابط التحميل</label>
       <input type="url" id="itemLink" placeholder="https://...">
       <div class="row">
-        <button id="addBtn">إضافة</button>
-        <button class="secondary" id="closeBtn2">إغلاق</button>
+        <button id="addBtn">إضافة للقائمة</button>
       </div>
+
       <div class="admin-list" id="adminList"></div>
+
+      <h4>روابط القنوات</h4>
       <label>رابط قناة YouTube</label>
       <input type="url" id="ytInput" placeholder="https://youtube.com/...">
       <label>رابط WhatsApp</label>
       <input type="url" id="waInput" placeholder="https://chat.whatsapp.com/...">
       <label>رابط قناة Telegram</label>
       <input type="url" id="tgInput" placeholder="https://t.me/...">
+
       <div class="row">
-        <button id="saveLinksBtn">حفظ الروابط</button>
+        <button id="copyBtn" class="secondary">نسخ البيانات</button>
+        <button class="secondary" id="closeBtn2">إغلاق</button>
       </div>
+      <p class="hint">زر "رفع ونشر" يحفظ الملف ويضيفه تلقائياً للزوار. العناصر المضافة بدون رفع وروابط القنوات تحتاج نسخ البيانات ولصقها في items.json على GitHub.</p>
     </div>
   </div>
 </div>
 
 <script>
   const ADMIN_PASSWORD = "change-me-now"; // غيّر كلمة المرور قبل النشر
-  const OWNER_TOKEN = "xit-owner-7f3k9"; // غيّره، وافتح الموقع مرة بـ ?owner=هذه_القيمة على هاتفك
-  const STORAGE_KEY = "xit_items_v1";
-  const LINKS_KEY = "xit_links_v1";
-  const KEY_STORAGE = "xit_key_v1";
+  const GH = { owner: "hxbs2288-sys", repo: "xit-site", branch: "main" };
   const CAT_NAMES = { proxy: "بروكسي", mod: "MOD Menu", cheats: "قلتشات" };
 
-  let items = loadJSON(STORAGE_KEY, []);
-  let links = loadJSON(LINKS_KEY, { yt: "#", wa: "#", tg: "#" });
+  let data = { links: { yt: "#", wa: "#", tg: "#" }, items: [] };
   let currentCat = "proxy";
   let currentQuery = "";
-
-  function loadJSON(k, def) {
-    try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : def; }
-    catch (e) { return def; }
-  }
-  function saveJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -402,9 +284,9 @@
   function render() {
     const list = document.getElementById("list");
     const q = currentQuery.trim().toLowerCase();
-    let arr = q
-      ? items.filter(it => it.name.toLowerCase().includes(q) || (it.desc || "").toLowerCase().includes(q))
-      : items.filter(it => it.cat === currentCat);
+    const arr = q
+      ? data.items.filter(it => it.name.toLowerCase().includes(q) || (it.desc || "").toLowerCase().includes(q))
+      : data.items.filter(it => it.cat === currentCat);
     if (arr.length === 0) {
       list.innerHTML = `<div class="empty">${q ? "لا توجد نتائج للبحث" : "لا توجد عناصر في هذا القسم بعد"}</div>`;
       return;
@@ -419,7 +301,24 @@
     `).join("");
   }
 
-  // التبويبات
+  function applyLinks() {
+    document.getElementById("ytLink").href = safeUrl(data.links.yt);
+    document.getElementById("waLink").href = safeUrl(data.links.wa);
+    document.getElementById("tgLink").href = safeUrl(data.links.tg);
+  }
+
+  async function loadData() {
+    try {
+      const r = await fetch("items.json?v=" + Date.now(), { cache: "no-store" });
+      if (r.ok) {
+        const j = await r.json();
+        data = { links: Object.assign({ yt: "#", wa: "#", tg: "#" }, j.links || {}), items: Array.isArray(j.items) ? j.items : [] };
+      }
+    } catch (e) {}
+    applyLinks();
+    render();
+  }
+
   document.querySelectorAll(".tab").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
@@ -431,14 +330,88 @@
     });
   });
 
-  // البحث
   const searchInput = document.getElementById("searchInput");
   function doSearch() { currentQuery = searchInput.value; render(); }
   document.getElementById("searchBtn").addEventListener("click", doSearch);
   searchInput.addEventListener("keydown", e => { if (e.key === "Enter") doSearch(); });
   searchInput.addEventListener("input", doSearch);
 
-  // الأدمين
+  // ترميز base64 للنصوص والملفات
+  function bytesToB64(bytes) {
+    let s = "";
+    const CH = 0x8000;
+    for (let i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s);
+  }
+  function strToB64(str) { return bytesToB64(new TextEncoder().encode(str)); }
+  function b64ToStr(b64) {
+    const bin = atob(b64.replace(/\n/g, ""));
+    const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+
+  function ghHeaders(token) {
+    return { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "Content-Type": "application/json" };
+  }
+  function ghUrl(path) {
+    return `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}`;
+  }
+
+  async function ghGet(token, path) {
+    const r = await fetch(ghUrl(path) + "?ref=" + GH.branch, { headers: ghHeaders(token) });
+    if (!r.ok) throw new Error("GET " + path + " " + r.status);
+    return r.json();
+  }
+  async function ghPut(token, path, contentB64, message, sha) {
+    const body = { message, content: contentB64, branch: GH.branch };
+    if (sha) body.sha = sha;
+    const r = await fetch(ghUrl(path), { method: "PUT", headers: ghHeaders(token), body: JSON.stringify(body) });
+    if (!r.ok) throw new Error("PUT " + path + " " + r.status);
+    return r.json();
+  }
+
+  async function uploadAndPublish() {
+    const token = document.getElementById("ghToken").value.trim();
+    const file = document.getElementById("fileInput").files[0];
+    const name = document.getElementById("fileName").value.trim();
+    const cat = document.getElementById("fileCat").value;
+    const desc = document.getElementById("fileDesc").value.trim();
+    if (!token) return alert("أدخل رمز GitHub");
+    if (!file) return alert("اختر الملف");
+    if (!name) return alert("أدخل اسم العنصر");
+    if (file.size > 50 * 1024 * 1024) return alert("الحد الأقصى 50 ميغابايت");
+
+    const btn = document.getElementById("uploadBtn");
+    btn.disabled = true; btn.textContent = "جارٍ الرفع...";
+    try {
+      const safe = file.name.replace(/[^A-Za-z0-9._-]/g, "_");
+      const path = "files/" + Date.now() + "_" + safe;
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      await ghPut(token, path, bytesToB64(bytes), "Add file " + safe);
+
+      const meta = await ghGet(token, "items.json");
+      const cur = JSON.parse(b64ToStr(meta.content));
+      cur.items = Array.isArray(cur.items) ? cur.items : [];
+      cur.links = cur.links || { yt: "#", wa: "#", tg: "#" };
+      cur.items.push({
+        name, cat, desc,
+        link: `https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/${path}`
+      });
+      await ghPut(token, "items.json", strToB64(JSON.stringify(cur, null, 2)), "Publish " + name, meta.sha);
+
+      localStorage.setItem("xit_gh_token", token);
+      data = cur;
+      ["fileInput","fileName","fileDesc"].forEach(id => document.getElementById(id).value = "");
+      renderAdminList(); render();
+      alert("تم الرفع والنشر. قد يحتاج الموقع دقيقة حتى يظهر للزوار.");
+    } catch (e) {
+      alert("فشل الرفع: " + e.message + "\nتأكد من صلاحية الرمز وأن المستودع xit-site.");
+    } finally {
+      btn.disabled = false; btn.textContent = "رفع ونشر";
+    }
+  }
+
+  // لوحة الأدمين
   const modal = document.getElementById("adminModal");
   const loginView = document.getElementById("loginView");
   const panelView = document.getElementById("panelView");
@@ -453,7 +426,7 @@
 
   function renderAdminList() {
     const box = document.getElementById("adminList");
-    box.innerHTML = items.map((it, i) => `
+    box.innerHTML = data.items.map((it, i) => `
       <div class="admin-item">
         <span>${escapeHtml(it.name)} (${CAT_NAMES[it.cat]})</span>
         <button data-i="${i}">حذف</button>
@@ -461,8 +434,7 @@
     `).join("") || '<div class="admin-item">لا توجد عناصر</div>';
     box.querySelectorAll("button[data-i]").forEach(b => {
       b.addEventListener("click", () => {
-        items.splice(Number(b.dataset.i), 1);
-        saveJSON(STORAGE_KEY, items);
+        data.items.splice(Number(b.dataset.i), 1);
         renderAdminList(); render();
       });
     });
@@ -477,14 +449,17 @@
     if (document.getElementById("adminPass").value === ADMIN_PASSWORD) {
       loginView.style.display = "none";
       panelView.style.display = "block";
-      document.getElementById("ytInput").value = links.yt === "#" ? "" : links.yt;
-      document.getElementById("waInput").value = links.wa === "#" ? "" : links.wa;
-      document.getElementById("tgInput").value = links.tg === "#" ? "" : links.tg;
+      document.getElementById("ghToken").value = localStorage.getItem("xit_gh_token") || "";
+      document.getElementById("ytInput").value = data.links.yt === "#" ? "" : data.links.yt;
+      document.getElementById("waInput").value = data.links.wa === "#" ? "" : data.links.wa;
+      document.getElementById("tgInput").value = data.links.tg === "#" ? "" : data.links.tg;
       renderAdminList();
     } else {
       alert("كلمة المرور غير صحيحة");
     }
   });
+
+  document.getElementById("uploadBtn").addEventListener("click", uploadAndPublish);
 
   document.getElementById("addBtn").addEventListener("click", () => {
     const name = document.getElementById("itemName").value.trim();
@@ -492,43 +467,28 @@
     const desc = document.getElementById("itemDesc").value.trim();
     const link = document.getElementById("itemLink").value.trim();
     if (!name || !link) { alert("أدخل الاسم والرابط"); return; }
-    items.push({ name, cat, desc, link });
-    saveJSON(STORAGE_KEY, items);
+    data.items.push({ name, cat, desc, link });
     ["itemName","itemDesc","itemLink"].forEach(id => document.getElementById(id).value = "");
     renderAdminList(); render();
   });
 
-  document.getElementById("saveLinksBtn").addEventListener("click", () => {
-    links = {
+  document.getElementById("copyBtn").addEventListener("click", async () => {
+    data.links = {
       yt: document.getElementById("ytInput").value.trim() || "#",
       wa: document.getElementById("waInput").value.trim() || "#",
       tg: document.getElementById("tgInput").value.trim() || "#"
     };
-    saveJSON(LINKS_KEY, links);
     applyLinks();
-    alert("تم حفظ الروابط");
+    const text = JSON.stringify(data, null, 2);
+    try {
+      await navigator.clipboard.writeText(text);
+      alert("تم نسخ البيانات. ألصقها في items.json على GitHub.");
+    } catch (e) {
+      prompt("انسخ النص التالي وألصقه في items.json على GitHub:", text);
+    }
   });
 
-  function applyLinks() {
-    document.getElementById("ytLink").href = safeUrl(links.yt);
-    document.getElementById("waLink").href = safeUrl(links.wa);
-    document.getElementById("tgLink").href = safeUrl(links.tg);
-  }
-
-  // زر الأدمين يظهر فقط في المتصفح الذي فتحت فيه الرابط مع ?owner=
-  (function setupOwner() {
-    const p = new URLSearchParams(location.search);
-    if (p.get("owner") === OWNER_TOKEN) {
-      try { localStorage.setItem("xit_owner_v1", "1"); } catch (e) {}
-      history.replaceState(null, "", location.pathname);
-    }
-    let isOwner = false;
-    try { isOwner = localStorage.getItem("xit_owner_v1") === "1"; } catch (e) {}
-    if (isOwner) document.getElementById("adminBtn").classList.add("show");
-  })();
-
-  applyLinks();
-  render();
+  loadData();
 </script>
 </body>
 </html>
