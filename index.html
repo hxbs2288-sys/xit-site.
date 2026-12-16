@@ -316,8 +316,10 @@
 
   async function loadData() {
     try {
-      const r = await fetch("items.json?v=" + Date.now(), { cache: "no-store" });
-      if (r.ok) {
+      const rawUrl = `https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/items.json?v=${Date.now()}`;
+      let r = await fetch(rawUrl, { cache: "no-store" }).catch(() => null);
+      if (!r || !r.ok) r = await fetch("items.json?v=" + Date.now(), { cache: "no-store" }).catch(() => null);
+      if (r && r.ok) {
         const j = await r.json();
         data = { links: Object.assign({ yt: "#", wa: "#", tg: "#" }, j.links || {}), items: Array.isArray(j.items) ? j.items : [] };
       }
